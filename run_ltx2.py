@@ -4,22 +4,19 @@ SDK example: LTX-2 (LTX-Video 2.0) + worldjen.run() using real prompts from the 
 
 Prompts are loaded from embedded text files under ``worldjen/prompts/`` (one file
 per dimension, one prompt per line). This is the same path ``worldjen.run()``
-uses internally—no mocking.
+uses internally.
 
 **Workload:** Each dimension has on the order of ~100 prompts. This example
-uses a single dimension, so you will generate and upload that many videos. For a
-minimal local smoke test, use ``tests/test_run_integration.py`` (it patches
-``get_prompts`` to a single prompt).
+uses a single dimension, so you will generate and upload that many videos.
 
 **Setup:**
   export WORLDJEN_API_KEY=...
-  # optional: export WORLDJEN_API_URL=https://www.worldjen.com
 
 **Run:**
 
   pip install worldjen
   pip install -r requirements.txt
-  python run_ltx_single_dimension.py
+  python run_ltx2.py
 
 Requires CUDA, Apple Silicon (MPS), or CPU; frame/step counts scale down on CPU.
 """
@@ -72,7 +69,7 @@ def main() -> int:
     # Load the LTX-2 pipeline and get device-appropriate configuration.
     pipe, device, num_frames, num_steps = _ltx2_pipeline()
 
-    # Single dimension: prompts come from ``worldjen/prompts/dynamic_degree.txt``.
+    # Single dimension: prompts come from ``import Dimensions from worldjen``.
     # For every dimension at once, use: dimensions=[Dimensions.ALL]
     # For several dimensions (merged prompts): e.g.
     #   dimensions=[Dimensions.DYNAMIC_DEGREE, Dimensions.MOTION_SMOOTHNESS]
@@ -80,7 +77,7 @@ def main() -> int:
 
     # ``run()`` parameters (pipeline + dimensions + run metadata). Everything in
     # ``pipeline_kwargs`` is forwarded to each pipeline call (LTX2 ``__call__``).
-    # LTX-2 constraints: width/height divisible by 32, num_frames divisible by 8 + 1.
+    # DON'T PASS THE PROMPTS HERE, THE run FUNCTION HANDLES IT.
     pipeline_kwargs = {
         "width": 768,
         "height": 512,
