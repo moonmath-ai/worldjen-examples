@@ -1,0 +1,6 @@
+diffusers==0.37.0
+torch
+transformers
+accelerate
+sentencepiece
+protobuf
