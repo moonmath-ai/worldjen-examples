@@ -22,13 +22,13 @@ pip install -r requirements.txt
 5. Run an example:
 
 ```sh
-python run_ltx_single_dimension.py
+python run_ltx2.py
 ```
 
 ## Examples
 
 | Script | Description |
 |--------|-------------|
-| `run_ltx_single_dimension.py` | Generate and evaluate videos with [LTX-2](https://huggingface.co/Lightricks/LTX-2) on a single dimension (`DYNAMIC_DEGREE`) |
+| `run_ltx2.py` | Generate and evaluate videos with [LTX-2](https://huggingface.co/Lightricks/LTX-2) on a single dimension (`DYNAMIC_DEGREE`) |
 
-See the [full tutorial](https://www.worldjen.com/tutorial-ltx2) for a step-by-step walkthrough.
+See the [full tutorial](https://docs.worldjen.com/tutorial-ltx2) for a step-by-step walkthrough.
